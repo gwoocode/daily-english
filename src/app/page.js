@@ -1,8 +1,8 @@
-import { getAllDaysData } from '@/lib/cards';
-import MainView from '@/components/MainView';
+import { BOOKS_META, getAllBooksData } from '@/lib/cards';
+import LibraryHome from '@/components/LibraryHome';
 
 export default function Page() {
-  const allCards = getAllDaysData();
+  const booksData = getAllBooksData();
 
-  return <MainView allCards={allCards} />;
+  return <LibraryHome booksMeta={BOOKS_META} booksData={booksData} />;
 }

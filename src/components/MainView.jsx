@@ -4,7 +4,7 @@ import { useState, useMemo, useEffect, useRef } from 'react';
 import Flashcard from './Flashcard';
 import { useBookmarks } from '../hooks/useBookmarks';
 
-export default function MainView({ allCards }) {
+export default function MainView({ bookTitle = 'Daily English', allCards, onGoHome }) {
   const [activeTab, setActiveTab] = useState('shadowing');
   const [selectedDay, setSelectedDay] = useState(1);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -70,7 +70,14 @@ export default function MainView({ allCards }) {
 
   return (
     <div className="app-container">
-      <h1 className="app-title">Daily English</h1>
+      {/* 상단 헤더: Daily English + 홈 아이콘 버튼 */}
+      <div className="app-header-bar">
+        <div style={{ width: '40px' }} />
+        <h1 className="app-title" style={{ margin: 0 }}>Daily English</h1>
+        <button onClick={onGoHome} className="icon-home-button" title="홈으로">
+          <span className="material-icons">home</span>
+        </button>
+      </div>
 
       {/* 탭 컨트롤러 */}
       <div className="tab-group">

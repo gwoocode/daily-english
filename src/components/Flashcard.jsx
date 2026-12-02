@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 
-export default function Flashcard({ type, item, isBookmarked, toggleBookmark }) {
+export default function Flashcard({ type, item, isBookmarked, toggleBookmark, isNovel = false }) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -29,7 +29,7 @@ export default function Flashcard({ type, item, isBookmarked, toggleBookmark }) 
   };
 
   const handleBookmarkClick = (e) => {
-    e.stopPropagation(); // 카드 뒤집힘 방지
+    e.stopPropagation();
     toggleBookmark(item.id);
   };
 
@@ -37,23 +37,15 @@ export default function Flashcard({ type, item, isBookmarked, toggleBookmark }) 
 
   return (
     <div className="card-wrapper" onClick={() => setIsFlipped(!isFlipped)}>
-      <div className="card-inner" style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}>
-        
+      <div className={`card-inner ${isFlipped ? 'is-flipped' : ''}`}>
+
         {/* 앞면 */}
         <div className="card-front">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <div className="card-top-bar">
             <span className="badge-label">FRONT</span>
             <button
               onClick={handleBookmarkClick}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '18px',
-                color: isBookmarked ? '#ffd700' : '#8e918f',
-                padding: '0 4px',
-                transition: 'transform 0.1s ease'
-              }}
+              className={`card-bookmark-btn ${isBookmarked ? 'active' : ''}`}
               title="북마크 토글"
             >
               {isBookmarked ? '★' : '☆'}
@@ -78,30 +70,36 @@ export default function Flashcard({ type, item, isBookmarked, toggleBookmark }) 
             )}
 
             {type === 'flashcards' && (
-              <>
-                <h2 className="text-title">{item.word}</h2>
-                <button onClick={(e) => speakText(e, item.word)} className="audio-button">
-                  🔊 Pronounce
-                </button>
-              </>
+              isNovel ? (
+                <>
+                  <p className="text-body">"{item.word}"</p>
+                  <button
+                    onClick={(e) => speakText(e, item.word)}
+                    className={`audio-button ${isSpeaking ? 'speaking' : ''}`}
+                  >
+                    🔊 Listen
+                  </button>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-title">{item.word}</h2>
+                  <button onClick={(e) => speakText(e, item.word)} className="audio-button">
+                    🔊 Pronounce
+                  </button>
+                </>
+              )
             )}
           </div>
         </div>
 
         {/* 뒷면 */}
         <div className="card-back">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+          <div className="card-top-bar">
             <span className="badge-label">ANSWER & DETAILS</span>
             <button
               onClick={handleBookmarkClick}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                fontSize: '18px',
-                color: isBookmarked ? '#ffd700' : '#8e918f',
-                padding: '0 4px'
-              }}
+              className={`card-bookmark-btn ${isBookmarked ? 'active' : ''}`}
+              title="북마크 토글"
             >
               {isBookmarked ? '★' : '☆'}
             </button>
@@ -122,29 +120,33 @@ export default function Flashcard({ type, item, isBookmarked, toggleBookmark }) 
             )}
 
             {type === 'flashcards' && (
-              <div className="flashcard-back-container">
-                <div className="meaning-section">
-                  <span className="label">Meaning</span>
-                  <p className="value">{item.meaning}</p>
-                </div>
-
-                {examplesList.length > 0 && (
-                  <div className="examples-box">
-                    {examplesList.map((ex, idx) => (
-                      <div key={idx} className={`example-item ${idx > 0 ? 'bordered' : ''}`}>
-                        <div className="example-header">
-                          <span className="example-num">#{idx + 1} EXAMPLE</span>
-                          <button onClick={(e) => speakText(e, ex.eng)} className="audio-link">
-                            🔊 Listen
-                          </button>
-                        </div>
-                        <p className="example-eng">"{ex.eng}"</p>
-                        <p className="example-kor">{ex.kor}</p>
-                      </div>
-                    ))}
+              isNovel ? (
+                <p className="text-body">{item.meaning}</p>
+              ) : (
+                <div className="flashcard-back-container">
+                  <div className="meaning-section">
+                    <span className="label">Meaning</span>
+                    <p className="value">{item.meaning}</p>
                   </div>
-                )}
-              </div>
+
+                  {examplesList.length > 0 && (
+                    <div className="examples-box">
+                      {examplesList.map((ex, idx) => (
+                        <div key={idx} className={`example-item ${idx > 0 ? 'bordered' : ''}`}>
+                          <div className="example-header">
+                            <span className="example-num">#{idx + 1} EXAMPLE</span>
+                            <button onClick={(e) => speakText(e, ex.eng)} className="audio-link">
+                              🔊 Listen
+                            </button>
+                          </div>
+                          <p className="example-eng">"{ex.eng}"</p>
+                          <p className="example-kor">{ex.kor}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
             )}
           </div>
         </div>
