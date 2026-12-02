@@ -42,6 +42,11 @@ body {
   box-sizing: border-box;
 }
 
+/* 원서 전문 읽기 모드일 때만 컨테이너 폭 확장 */
+.app-container.novel-wide {
+  max-width: 680px;
+}
+
 .app-title {
   font-size: 30px;
   font-weight: 900;
@@ -107,7 +112,7 @@ body {
   background-color: #131314;
   color: var(--text-muted);
   border: none;
-  padding: 6px 28px 6px 14px; /* 좌측 14px, 우측 28px(화살표 공간 포함) */
+  padding: 6px 28px 6px 14px;
   border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 500;
@@ -115,7 +120,6 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
 
-  /* Order 버튼 느낌의 회색 화살표 배치 (우측 10px 여백) */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238e918f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
   background-repeat: no-repeat;
   background-position: right 10px center;
@@ -156,7 +160,12 @@ body {
   transform-style: preserve-3d;
 }
 
-.card-front, .card-back {
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -180,6 +189,27 @@ body {
   color: var(--text-main);
   border: 1px solid var(--border-color);
   transform: rotateY(180deg);
+}
+
+.card-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.card-bookmark-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text-muted);
+  padding: 0 4px;
+  transition: transform 0.1s ease, color 0.15s ease;
+}
+
+.card-bookmark-btn.active {
+  color: #ffd700;
 }
 
 /* 카드 내부 텍스트 및 레이아웃 */
@@ -388,143 +418,28 @@ body {
   border-radius: var(--radius-pill);
 }
 
-
 /* ------------------------ */
-/* 셔플 아이콘 */
+/* 셔플 / 북마크 옵션 */
 /* ------------------------ */
-
-/* 옵션 바 우측 버튼 그룹 통일 */
 .options-button-group {
   display: flex;
   gap: 8px;
 }
 
-/* 셔플 / 반복 버튼 공통 스타일 및 플렉스 정렬 */
 .shuffle-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-/* 북마크 활성화 상태 스타일 */
 .bookmark-filter-button.active {
   border-color: #ffd700;
   color: #ffd700;
 }
 
-/* 머티리얼 아이콘 텍스트 드래그 방지 및 규격 */
 .shuffle-button .material-icons {
   font-size: 15px;
   user-select: none;
-}
-
-
-/* 상단 뷰 헤더 (홈 버튼 + 제목 중앙 정렬) */
-.view-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.home-back-button {
-  background-color: var(--bg-card, #1e1f20);
-  color: #e3e3e3;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.home-back-button:hover {
-  background-color: #2d2f31;
-}
-
-/* 홈(서재) 화면 */
-.library-subtitle {
-  text-align: center;
-  color: #8e918f;
-  font-size: 14px;
-  margin-top: -10px;
-  margin-bottom: 24px;
-}
-
-.book-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.book-card {
-  background-color: var(--bg-card, #1e1f20);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 20px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: transform 0.15s ease, background-color 0.15s ease;
-  text-align: left;
-  color: inherit;
-  width: 100%;
-}
-
-.book-card:hover {
-  background-color: #282a2c;
-  transform: translateY(-2px);
-}
-
-.book-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.book-card-title {
-  font-size: 17px;
-  font-weight: 600;
-  color: #f1f3f4;
-}
-
-.book-card-meta {
-  font-size: 13px;
-  color: #8e918f;
-}
-
-.book-badge {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background-color: rgba(168, 199, 250, 0.12);
-  color: #a8c7fa;
-  white-space: nowrap;
-}
-
-/* 원서 전문 읽기 영역 */
-.novel-fulltext-card {
-  background-color: var(--bg-card, #1e1f20);
-  border-radius: 24px;
-  padding: 26px 22px;
-  margin-top: 8px;
-  max-height: 68vh;
-  overflow-y: auto;
-  line-height: 1.85;
-  font-size: 16px;
-  color: #e3e3e3;
-}
-
-.novel-paragraph {
-  margin-bottom: 16px;
-  word-break: keep-all;
-}
-
-.novel-paragraph:last-child {
-  margin-bottom: 0;
 }
 
 /* 상단 헤더: 타이틀 중앙 + 우측 홈 아이콘 */
@@ -535,13 +450,17 @@ body {
   margin-bottom: 20px;
 }
 
+.header-spacer {
+  width: 40px;
+}
+
 .icon-home-button {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: var(--bg-card, #1e1f20);
+  background-color: var(--bg-card);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #e3e3e3;
+  color: var(--text-main);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -557,101 +476,66 @@ body {
   font-size: 20px;
 }
 
-/* 유튜브 스타일 홈 피드 레이아웃 */
-.yt-grid {
+/* 홈(서재) 카드 리스트 레이아웃 */
+.book-grid {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  margin-top: 8px;
+  gap: 14px;
+  margin-top: 4px;
 }
 
-.yt-card {
-  background: transparent;
-  border: none;
-  padding: 0;
+.book-card {
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
   text-align: left;
   color: inherit;
   width: 100%;
+  box-sizing: border-box;
+}
+
+.book-card:hover {
+  background-color: var(--bg-card-hover);
+  transform: translateY(-2px);
+}
+
+.book-card-info {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 6px;
 }
 
-.yt-thumbnail {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background-color: var(--bg-card, #1e1f20);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  transition: transform 0.18s ease, background-color 0.18s ease;
-}
-
-.yt-card:hover .yt-thumbnail {
-  background-color: #26282a;
-}
-
-.yt-thumb-icon {
-  font-size: 44px;
-  color: rgba(255, 255, 255, 0.25);
-}
-
-.yt-duration-badge {
-  position: absolute;
-  bottom: 10px;
-  right: 10px;
-  background-color: rgba(0, 0, 0, 0.78);
-  color: #f1f3f4;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-}
-
-.yt-info {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 0 4px;
-}
-
-.yt-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: var(--bg-card, #1e1f20);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #a8c7fa;
-  flex-shrink: 0;
-}
-
-.yt-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.yt-title {
-  font-size: 16px;
-  font-weight: 600;
+.book-card-title {
+  font-size: 18px;
+  font-weight: 700;
   color: #f1f3f4;
   line-height: 1.3;
 }
 
-.yt-subtitle {
+.book-card-meta {
   font-size: 13px;
-  color: #8e918f;
+  color: var(--text-muted);
 }
 
-/* 원서(책) 플래시카드 전용 문장 스타일 (크고 두꺼운 단어 폰트 대신 차분한 독서감) */
+.book-badge {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background-color: #2a2d32;
+  color: #a8c7fa;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 원서(책) 플래시카드 전용 문장 스타일 */
 .novel-card-sentence {
   font-size: 18px;
   font-weight: 400;
@@ -672,93 +556,6 @@ body {
   width: 100%;
   padding: 0 8px;
   word-break: keep-all;
-}
-
-/* 전자책(E-Book) 전문 읽기 뷰 (카드 박스 제거, 책 페이지 감성) */
-.ebook-reader-page {
-  padding: 20px 8px 48px;
-  max-height: 72vh;
-  overflow-y: auto;
-  font-size: 16.5px;
-  line-height: 1.95;
-  color: #e3e3e3;
-  letter-spacing: -0.01em;
-}
-
-.ebook-chapter-heading {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8e918f;
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.ebook-paragraph {
-  margin-bottom: 18px;
-  text-indent: 0.8em; /* 실제 소설책 문단 첫 줄 들여쓰기 */
-  word-break: keep-all;
-}
-
-.ebook-paragraph:last-child {
-  margin-bottom: 0;
-}
-
-.card-inner.is-flipped {
-  transform: rotateY(180deg);
-}
-
-.card-top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-}
-
-.card-bookmark-btn {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 18px;
-  color: var(--text-muted);
-  padding: 0 4px;
-  transition: transform 0.1s ease, color 0.15s ease;
-}
-
-.card-bookmark-btn.active {
-  color: #ffd700;
-}
-
-.ebook-wide-wrapper {
-  width: 100vw;
-  max-width: 720px;
-  align-self: center;
-  box-sizing: border-box;
-  padding: 0 16px;
-}
-
-/* 얇고 은은한 커스텀 스크롤바 */
-.ebook-reader-page::-webkit-scrollbar {
-  width: 5px;
-}
-
-.ebook-reader-page::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.ebook-reader-page::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius-pill);
-}
-
-.ebook-reader-page::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.28);
-}
-/* 원서 전문 읽기 모드일 때만 컨테이너 폭 확장 */
-.app-container.novel-wide {
-  max-width: 680px;
 }
 
 /* 전자책(E-Book) 전문 읽기 뷰 */
@@ -782,11 +579,18 @@ body {
 
 .ebook-paragraph {
   margin: 0 0 10px 0;
+  text-indent: 0;
   word-break: keep-all;
 }
 
 .ebook-paragraph:last-child {
   margin-bottom: 0;
+}
+
+.no-data-text {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 40px 0;
 }
 
 /* 스크롤 기능은 유지하되 스크롤바만 숨김 */
