@@ -70,14 +70,15 @@ export default function MainView({ bookTitle = 'Daily English', allCards, onGoHo
 
   return (
     <div className="app-container">
-      {/* 상단 헤더: Daily English + 홈 아이콘 버튼 */}
-      <div className="app-header-bar">
-        <div style={{ width: '40px' }} />
-        <h1 className="app-title" style={{ margin: 0 }}>Daily English</h1>
-        <button onClick={onGoHome} className="icon-home-button" title="홈으로">
-          <span className="material-icons">home</span>
-        </button>
-      </div>
+      {/* 상단 타이틀: 클릭 시 홈으로 이동 */}
+      <h1
+        className="app-title"
+        onClick={onGoHome}
+        style={{ cursor: 'pointer' }}
+        title="홈으로"
+      >
+        Daily English
+      </h1>
 
       {/* 탭 컨트롤러 */}
       <div className="tab-group">
@@ -122,7 +123,7 @@ export default function MainView({ bookTitle = 'Daily English', allCards, onGoHo
           <button
             onClick={() => {
               setShowOnlyBookmarks(!showOnlyBookmarks);
-              setCurrentIndex(0); // 필터 켜고 끌 때는 첫 번째부터 보기
+              setCurrentIndex(0);
             }}
             className={`shuffle-button bookmark-filter-button ${showOnlyBookmarks ? 'active' : ''}`}
           >

@@ -43,14 +43,15 @@ export default function NovelView({ allSentences, onGoHome }) {
 
   return (
     <div className="app-container">
-      {/* 상단 헤더: Daily English + 홈 아이콘 버튼 */}
-      <div className="app-header-bar">
-        <div style={{ width: '40px' }} />
-        <h1 className="app-title" style={{ margin: 0 }}>Daily English</h1>
-        <button onClick={onGoHome} className="icon-home-button" title="홈으로">
-          <span className="material-icons">home</span>
-        </button>
-      </div>
+      {/* 상단 타이틀: 클릭 시 홈으로 이동 */}
+      <h1
+        className="app-title"
+        onClick={onGoHome}
+        style={{ cursor: 'pointer' }}
+        title="홈으로"
+      >
+        Daily English
+      </h1>
 
       {/* 탭 컨트롤러 */}
       <div className="tab-group">
@@ -161,7 +162,6 @@ export default function NovelView({ allSentences, onGoHome }) {
       {/* 2. English 탭: 책 본문 뷰 */}
       {activeTab === 'english' && (
         <article className="ebook-reader-page">
-          <div className="ebook-chapter-heading">Chapter {selectedChapter}</div>
           {chapterSentences.length > 0 ? (
             chapterSentences.map((item) => (
               <p key={item.id} className="ebook-paragraph">
@@ -177,7 +177,6 @@ export default function NovelView({ allSentences, onGoHome }) {
       {/* 3. Korean 탭: 책 본문 뷰 */}
       {activeTab === 'korean' && (
         <article className="ebook-reader-page">
-          <div className="ebook-chapter-heading">Chapter {selectedChapter}</div>
           {chapterSentences.length > 0 ? (
             chapterSentences.map((item) => (
               <p key={item.id} className="ebook-paragraph">
