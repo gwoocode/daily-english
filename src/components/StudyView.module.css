@@ -1,0 +1,22 @@
+.readerPage {
+  padding: 4px 0 64px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-main);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.readerPage::-webkit-scrollbar {
+  display: none;
+}
+
+.paragraph {
+  margin: 0 0 10px 0;
+  text-indent: 0;
+  word-break: keep-all;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
